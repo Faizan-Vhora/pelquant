@@ -16,9 +16,8 @@
 }
 
 /* ── Banner ──
-   The artwork keeps its density in the outer thirds and its bloom low in the
-   frame, so a bottom-anchored crop puts the circuitry either side of the copy
-   and leaves the quiet centre behind the headline. */
+   Placeholder artwork for now (scripts/generate-hero-placeholder.mjs). Its
+   labels sit outside the copy, so both variants are cropped from the centre. */
 .hero-banner {
   position: absolute;
   inset: 0;
@@ -31,18 +30,10 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center bottom;
+  object-position: center;
 }
 
-/* Narrow viewports crop hard into a 16:9 image. Centring lands on the
-   artwork's deliberately-empty middle, and letterboxing the whole width into
-   a band pushes it below the fold on a phone. So pan the crop left instead,
-   onto the dense cluster of nodes, and let it fill the hero. */
 @media (max-width: 860px) {
-  .hero-banner img {
-    object-position: 26% 78%;
-  }
-
   .hero-banner-scrim {
     background:
       linear-gradient(to bottom,
