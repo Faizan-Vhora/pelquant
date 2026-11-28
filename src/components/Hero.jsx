@@ -95,17 +95,11 @@ export default function Hero() {
           the LCP element; width/height are set to reserve the box and avoid
           a layout shift while it loads. */}
       <picture className="hero-banner" aria-hidden="true">
-        <source
-          type="image/webp"
-          srcSet="/hero/pelhero-828.webp 828w, /hero/pelhero-1280.webp 1280w, /hero/pelhero-1682.webp 1682w"
-          sizes="100vw"
-        />
+        <source media="(max-width: 1200px)" srcSet="/banners/hero/hero-ai-mobile.webp" />
         <img
-          src="/hero/pelhero-1682.jpg"
-          srcSet="/hero/pelhero-828.jpg 828w, /hero/pelhero-1280.jpg 1280w, /hero/pelhero-1682.jpg 1682w"
-          sizes="100vw"
-          width="1682"
-          height="935"
+          src="/banners/hero/hero-ai-desktop.webp"
+          width="2560"
+          height="1440"
           alt=""
           fetchPriority="high"
           decoding="async"

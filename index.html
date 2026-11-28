@@ -13,15 +13,22 @@
          periodically, so removing it un-verifies the property. -->
     <meta name="google-site-verification" content="9DyOraeqXJu4Qu_26wkc6iVNvcB_F4iloFkjf6atuvI" />
     <!-- Hero banner is the LCP element. Preloading it lets the fetch start
-         from the HTML rather than waiting for React to mount; imagesrcset
-         mirrors the <picture> so the browser still picks the right size. -->
+         from the HTML rather than waiting for React to mount; the media queries
+         mirror the <picture> so only one variant is downloaded. -->
     <link
       rel="preload"
       as="image"
       type="image/webp"
-      href="/hero/pelhero-1682.webp"
-      imagesrcset="/hero/pelhero-828.webp 828w, /hero/pelhero-1280.webp 1280w, /hero/pelhero-1682.webp 1682w"
-      imagesizes="100vw"
+      href="/banners/hero/hero-ai-desktop.webp"
+      media="(min-width: 1200.02px)"
+      fetchpriority="high"
+    />
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      href="/banners/hero/hero-ai-mobile.webp"
+      media="(max-width: 1200px)"
       fetchpriority="high"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com">
