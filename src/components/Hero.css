@@ -1,484 +1,166 @@
 /* ═══════════════════════════════════════════
-   HERO — Centered editorial layout
+   HERO — Full-width banner, then an intro row
 ═══════════════════════════════════════════ */
 
 .hero {
+  /* Height of the fixed header the banner has to clear. */
+  --hero-header: 87px;
   position: relative;
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  background: transparent;
-  padding: 130px 2rem 0;
-  text-align: center;
+  padding-top: var(--hero-header);
 }
 
 /* ── Banner ──
-   Placeholder artwork for now (scripts/generate-hero-placeholder.mjs). Its
-   labels sit outside the copy, so both variants are cropped from the centre. */
+   Fills the first screen below the header. The artwork carries text and logos,
+   so it is contained rather than cropped; its edges are transparent. */
 .hero-banner {
-  position: absolute;
-  inset: 0;
   display: block;
-  pointer-events: none;
-  z-index: 0;
+  width: 100%;
+  height: calc(100svh - var(--hero-header));
+  max-height: calc(100vw * 941 / 1671);
 }
 
 .hero-banner img {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  object-position: center;
+  object-fit: contain;
 }
 
-@media (max-width: 860px) {
-  .hero-banner-scrim {
-    background:
-      linear-gradient(to bottom,
-        rgba(8, 8, 16, 0.86) 0%,
-        rgba(8, 8, 16, 0.46) 38%,
-        rgba(8, 8, 16, 0.50) 70%,
-        rgba(8, 8, 16, 0.8) 100%);
-  }
-}
-
-/* Holds the copy off the artwork's bright areas. Tuned against the rendered
-   pixels rather than by eye: every text block clears its WCAG threshold
-   across at least 99.8% of the backdrop behind it, at 1440px and 390px. */
-.hero-banner-scrim {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 0;
-  /* Weighted toward the lower band, where the bloom sits behind the smallest
-     text on the page. */
-  background:
-    linear-gradient(to bottom,
-      rgba(8, 8, 16, 0.86) 0%,
-      rgba(8, 8, 16, 0.46) 26%,
-      rgba(8, 8, 16, 0.40) 48%,
-      rgba(8, 8, 16, 0.68) 68%,
-      rgba(8, 8, 16, 0.86) 82%,
-      rgba(8, 8, 16, 0.94) 100%),
-    radial-gradient(ellipse 58% 42% at 50% 40%, rgba(8, 8, 16, 0.62) 0%, transparent 100%);
-}
-
-/* ── Subtle blueprint grid ── */
-.hero-grid {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(rgba(255,255,255,0.014) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.014) 1px, transparent 1px);
-  background-size: 60px 60px;
-  pointer-events: none;
-  z-index: 0;
-}
-
-/* ── Single centered radial glow ── */
-.hero-glow {
-  position: absolute;
-  top: -10%;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 900px;
-  height: 700px;
-  background: radial-gradient(ellipse at center, rgba(255,107,43,0.05) 0%, transparent 65%);
-  pointer-events: none;
-  filter: blur(60px);
-  z-index: 0;
-}
-
-/* ── Inner — centered column ── */
-.hero-inner {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 820px;
+/* ── Intro — copy and actions on the left, figures on the right ── */
+.hero-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  align-items: center;
+  column-gap: 5rem;
+  row-gap: 2.5rem;
+  max-width: 1200px;
   margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding-bottom: 4rem;
-  animation: heroFadeUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  padding: 4rem 2rem 2rem;
 }
 
-@keyframes heroFadeUp {
-  from { opacity: 0; transform: translateY(32px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-/* ── Badge ── */
-.hero-badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.4rem 1rem;
-  background: rgba(255, 107, 43, 0.08);
-  border: 1px solid rgba(255, 107, 43, 0.22);
-  border-radius: 50px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: var(--accent);
-  letter-spacing: 0.01em;
-  margin-bottom: 2.25rem;
-}
-
-.badge-dot {
-  width: 6px;
-  height: 6px;
-  background: var(--accent);
-  border-radius: 50%;
-  animation: badgeDotPulse 2s ease-in-out infinite;
-}
-
-/* Keyframe names are global even with scoped selectors — keep them
-   component-specific so a lazily-loaded page chunk cannot redefine them. */
-@keyframes badgeDotPulse {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 43, 0.5); }
-  50%       { box-shadow: 0 0 0 4px rgba(255, 107, 43, 0); }
-}
-
-/* ── Headline wrapper — reserves two lines so rotation never shifts the CTAs
-   and stats below it. 2 lines x 1.1 line-height, tracking the same clamp()
-   the headline uses. ── */
-.hero-headline-wrap {
-  margin-bottom: 0.75rem;
-  min-height: calc(clamp(2rem, 3.6vw, 3.5rem) * 1.1 * 2);
-  display: flex;
-  align-items: center;
-}
-
-.hero-headline {
-  font-family: 'Inter', sans-serif;
-  font-size: clamp(2rem, 3.6vw, 3.5rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.04em;
-  color: #ffffff;
-  -webkit-font-smoothing: antialiased;
-  white-space: nowrap;
-  transition: opacity 0.28s ease, transform 0.28s ease;
-}
-
-.hero-headline.fade-out {
-  opacity: 0;
-  transform: translateY(-6px);
-}
-
-.hero-headline.fade-in {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* ── Dots ── */
-.hero-dots {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  /* Adjacent hit areas were overlapping, leaving each dot ~23px of exclusive
-     width; this gives every dot its full 24px without visibly spreading them. */
-  gap: 1.35rem;
-  min-height: 24px;
-  margin-bottom: 1.5rem;
-}
-
-.hero-dots .dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.15);
-  border: none;
-  cursor: pointer;
-  padding: 0;
-  transition: all 0.25s ease;
-  position: relative;
-}
-
-/* The dot is 6px by design, which is far below the 24px minimum touch target.
-   Grow the hit area with a pseudo-element so the visual stays as drawn. */
-.hero-dots .dot::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 28px;
-  height: 28px;
-}
-
-.hero-dots .dot:hover  { background: rgba(255,255,255,0.35); }
-.hero-dots .dot.active { background: var(--accent); width: 20px; border-radius: 3px; }
-
-.headline-accent {
-  background: linear-gradient(135deg, var(--accent) 0%, #ff9f6e 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* ── Sub ── */
 .hero-sub {
-  font-size: 1.05rem;
-  color: var(--text-muted);
-  line-height: 1.75;
+  max-width: 34rem;
   margin-bottom: 2rem;
-  max-width: 480px;
+  font-size: 1.35rem;
+  line-height: 1.6;
+  color: var(--text-primary);
 }
 
 /* ── CTAs ── */
 .hero-ctas {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  margin-bottom: 2.25rem;
   flex-wrap: wrap;
+  gap: 0.75rem;
 }
 
-.hero-ctas .btn-primary {
+.hero-ctas .btn-primary,
+.hero-ctas .btn-ghost {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   padding: 0.8rem 1.6rem;
-  background: var(--accent);
-  color: var(--on-accent);
-  border: none;
   border-radius: 8px;
   font-family: 'Inter', sans-serif;
-  font-size: 0.875rem;
+  font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
-  transition: all 0.2s ease;
-  box-shadow: 0 0 0 1px rgba(255,107,43,0.4), 0 4px 20px rgba(255,107,43,0.3);
-  letter-spacing: -0.01em;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.hero-ctas .btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 1px solid var(--accent);
+  box-shadow: none;
 }
 
 .hero-ctas .btn-primary svg {
   width: 15px;
   height: 15px;
-  transition: transform 0.2s ease;
 }
 
 .hero-ctas .btn-primary:hover {
-  background: #e85f20;
-  transform: translateY(-1px);
-  box-shadow: 0 0 0 1px rgba(255,107,43,0.5), 0 6px 28px rgba(255,107,43,0.4);
+  background: var(--accent-light);
+  border-color: var(--accent-light);
 }
 
-.hero-ctas .btn-primary:hover svg { transform: translateX(3px); }
-
 .hero-ctas .btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.8rem 1.6rem;
   background: transparent;
-  color: #9090b8;
-  border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 8px;
-  font-family: 'Inter', sans-serif;
-  font-size: 0.875rem;
-  font-weight: 500;
-  cursor: pointer;
-  transition: all 0.2s ease;
-  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  border: 1px solid rgba(255, 255, 255, 0.18);
 }
 
 .hero-ctas .btn-ghost:hover {
-  color: #ebebf5;
-  border-color: rgba(255,255,255,0.22);
+  border-color: rgba(255, 255, 255, 0.4);
 }
 
-/* ── Social proof ── */
-.hero-proof {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.625rem;
-  margin-bottom: 3rem;
-  font-size: 0.8rem;
-  /* One tier brighter than elsewhere on the site: this sits over the banner,
-     and --text-faint has no headroom left once there are pixels behind it. */
-  color: var(--text-secondary);
-}
-
-.hero-proof strong { color: #a0a0c0; font-weight: 600; }
-
-.proof-faces { display: flex; }
-
-.face {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  /* Start stop lightened from #cc5520 so the initial clears 4.5:1 on it. */
-  background: linear-gradient(135deg, #d25c25, #ff8555);
-  border: 2px solid var(--bg-primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.55rem;
-  font-weight: 700;
-  color: var(--on-accent);
-  margin-left: -6px;
-}
-
-.face:first-child { margin-left: 0; }
-
-/* ── Stats — clean borderless row with top rule ── */
+/* ── Stats — two by two, separated by hairlines ── */
 .hero-stats {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 0;
-  width: 100%;
-  max-width: 580px;
-  padding-top: 2rem;
-  border-top: 1px solid rgba(255,255,255,0.07);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 2rem;
 }
 
 .stat {
+  /* The figure reads first; the label stays first in the markup so it is
+     announced before its value. */
   display: flex;
-  align-items: center;
-  flex: 1;
-  justify-content: center;
-}
-
-.stat-inner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.3rem;
+  flex-direction: column-reverse;
+  gap: 0.5rem;
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--border);
 }
 
 .stat-num {
   font-family: 'Inter', sans-serif;
-  font-size: 2rem;
-  font-weight: 800;
-  color: #ffffff;
+  font-size: 2.75rem;
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+  font-variant-numeric: tabular-nums;
 }
 
 .stat-label {
-  font-size: 0.6rem;
+  font-size: 0.875rem;
   color: var(--text-secondary);
-  font-weight: 500;
-  text-transform: uppercase;
-  letter-spacing: 0.12em;
-  white-space: nowrap;
 }
 
-.stat-sep {
-  width: 1px;
-  height: 36px;
-  background: rgba(255,255,255,0.07);
-  flex-shrink: 0;
-  align-self: center;
-}
-
-/* ═══════════════════════════════════════════
-   SERVICE MARQUEE — full width strip
-═══════════════════════════════════════════ */
-.hero-marquee {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  margin-top: auto;
-  overflow: hidden;
-  border-top: 1px solid rgba(255,255,255,0.06);
-  padding: 1.25rem 0;
-  mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
-  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marqueeScroll 28s linear infinite;
-  gap: 0;
-}
-
-@keyframes marqueeScroll {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-
-.hero-marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-.marquee-item {
-  display: inline-flex;
-  align-items: center;
-  font-size: 0.78rem;
-  font-weight: 500;
+.hero-trademarks {
+  grid-column: 1 / -1;
+  font-size: 0.75rem;
   color: var(--text-faint);
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-  padding: 0 1.5rem;
-  transition: color 0.2s ease;
-}
-
-.marquee-item:hover { color: #9090b8; }
-
-.marquee-sep {
-  margin-left: 1.5rem;
-  font-size: 0.4rem;
-  color: rgba(255,107,43,0.35);
-  vertical-align: middle;
 }
 
 /* ═══════════════════════════════════════════
    RESPONSIVE
 ═══════════════════════════════════════════ */
-@media (max-width: 768px) {
-  .hero {
-    padding: 100px 1.5rem 0;
-    min-height: auto;
+@media (max-width: 968px) {
+  .hero { --hero-header: 61px; }
+
+  .hero-intro {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 2.5rem;
+  }
+}
+
+/* Phones get art made from the headline and globe only. */
+@media (max-width: 640px) {
+  .hero-banner {
+    height: calc(100vw * 650 / 722);
+    max-height: none;
   }
 
-  .hero-headline {
-    font-size: clamp(1.6rem, 5.5vw, 2.4rem);
-    white-space: normal;
-  }
+  .hero-intro { padding-inline: 1.5rem; }
 
-  /* Wrapping can push a headline to three lines at narrow widths. */
-  .hero-headline-wrap {
-    min-height: calc(clamp(1.6rem, 5.5vw, 2.4rem) * 1.1 * 3);
-  }
+  .hero-sub { font-size: 1.1rem; }
 
-  .hero-sub {
-    font-size: 1rem;
-    max-width: 100%;
-  }
-
-  .hero-ctas {
-    flex-direction: column;
-    align-items: stretch;
-    width: 100%;
-    max-width: 320px;
-  }
+  .hero-ctas { flex-direction: column; }
 
   .hero-ctas .btn-primary,
   .hero-ctas .btn-ghost {
-    width: 100%;
     justify-content: center;
   }
 
-  .hero-stats {
-    gap: 0;
-    padding: 1.25rem 1rem;
-  }
-
-  .stat-num { font-size: 1.4rem; }
-}
-
-@media (max-width: 480px) {
-  .hero-headline { font-size: 1.6rem; white-space: normal; }
-  .hero-stats { flex-wrap: wrap; row-gap: 1rem; }
-  .stat-sep { display: none; }
-  .stat { min-width: 45%; }
+  .stat-num { font-size: 2rem; }
 }
